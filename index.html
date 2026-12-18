@@ -2213,19 +2213,6 @@ html[data-theme="dark"] .admin-link{border-color:rgba(255,255,255,.12);}
     <div id="nba-leaders"></div>
   </div>
   <div id="nba-teams"></div>
-  <div class="nba-weak" id="nba-qtr-wrap" style="margin-top:26px;">
-    <div class="nba-head"><div>
-      <p class="nba-title">NBA &mdash; Points by Quarter</p>
-      <p class="nba-sub">How many points each team scores and allows in every quarter, per game, from ESPN line scores (regular-season games since Oct 15, overtime not counted). Green means more points than the league average in that quarter. The top table projects each team's points for the games on the selected day: the average of what it scores and what its opponent allows.</p>
-    </div></div>
-    <div class="nba-panel">
-      <div class="nba-stat-tabs" id="nbaq-qtr"></div>
-      <div class="nba-stat-tabs" id="nbaq-days"></div>
-      <div id="nbaq-games"></div>
-      <div class="nba-stat-tabs" id="nbaq-side" style="margin-top:14px;"></div>
-      <div id="nbaq-table"></div>
-    </div>
-  </div>
   <div class="nba-weak" id="nba-weak-wrap" style="margin-top:26px;">
     <div class="nba-head"><div>
       <p class="nba-title">NBA &mdash; Weak Spots by Position</p>
@@ -6901,7 +6888,6 @@ function renderNbaQtr(){
   document.getElementById('nbaq-table').innerHTML = th;
 }
 (function(){ const today = new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/New_York'}); const i = NBA_SCHEDULE.findIndex(l => l.split('|')[0].slice(4) === today); nbaqDay = i >= 0 ? i : 0; })();
-renderNbaQtr();
 
 function applyTheme(){ document.documentElement.setAttribute('data-theme','dark'); }
 function toggleTheme(){}

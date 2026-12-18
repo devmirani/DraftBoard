@@ -1,0 +1,1 @@
+Nightly updater for the Season Tracker. `nightly.py scores|full` edits index.html from saved ESPN responses; `verify.py` smoke-tests the page. Run by the scheduled tasks at 9 PM ET (scores) and 3 AM ET (full).
