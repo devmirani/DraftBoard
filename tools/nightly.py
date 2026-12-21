@@ -714,6 +714,16 @@ def nfl_rollover(s, F, inj_new, force=False):
     SCH = sched()
     if W >= 18 or str(W + 1) not in SCH:
         return s
+    # never roll over while any game of the week is still unplayed (the weekly scoreboard can be truncated
+    # and nflsched.json may be missing its last game, so also check what GB_DATA still lists)
+    gb, _, _ = jget(s, 'GB_DATA')
+    if gb.get('games'):
+        say('NFL rollover skipped: GB_DATA still lists', len(gb['games']), 'unplayed game(s)')
+        return s
+    last = max(et_dt(g[1]) for g in SCH[str(W)])
+    if datetime.datetime.now(ET) < last + datetime.timedelta(hours=5):
+        say('NFL rollover skipped: week', W, 'last kickoff', last.strftime('%a %b %d %I:%M %p'), 'not over yet')
+        return s
     names = team_names(s)
     playing = set()
     for g in SCH[str(W)]:
