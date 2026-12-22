@@ -239,7 +239,7 @@ def add_nba(s, F, ymd):
                 if a.get('didNotPlay') or not a['stats']:
                     continue
                 st = dict(zip(ks, a['stats']))
-                if st['minutes'] in ('--', ''):
+                if st['minutes'] in ('-', '--', ''):
                     continue
                 tpm = int(st['threePointFieldGoalsMade-threePointFieldGoalsAttempted'].split('-')[0])
                 ftm, fta = [int(v) for v in st['freeThrowsMade-freeThrowsAttempted'].split('-')]
